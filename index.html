@@ -11,35 +11,35 @@
 </head>
 <body>
     <h1>Dejame un mensaje!</h1>
-    <p id="count">0 mensajes!</p>
-    <p id="hint" hidden>Toca la parte del árbol donde quisieras dejar un regalo!</p>
+    <p id="count">Moñitos: 0</p>
+    <p id="hint" hidden>Toca la parte del árbol donde quieras dejar tu moñito!</p>
     <div id="tree">
         <img src="tree.png" id="treeImage" alt="Arbol de navidad">
     </div>
-    <button id="hangButton"> Dejame un mensaje!</button>
-    <button id="cancelButton" class="outline" hidden>Cancelar :"v</button>
+    <button id="hangButton">Dejar un moñito</button>
+    <button id="cancelButton" class="outline" hidden>Cancelar :'v</button>
 
-    <h2 id="countdownH2">Navidad es en!</h2>
+    <h2 id="countdownH2">¡Navidad es en!</h2>
     <div id="countdown">00d 00h 00m 00s</div>
     <canvas id="drawin"></canvas>
     <dialog id="writeBox">
         <form id="form">
-            <h2> Dejame un mensaje! </h2>
+            <h2>¡Dejame un mensaje!</h2>
 
             <p>Escoge un moñito</p>
             <div id="picker">
-                <label><input type="radio" name="gift" value="gift1.png"><img src="gift1.png" alt="Gift 1" checked></label>
+                <label><input type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="Gift 1"></label>
                 <label><input type="radio" name="gift" value="gift2.png"><img src="gift2.png" alt="Gift 2"></label>
                 <label><input type="radio" name="gift" value="gift3.png"><img src="gift3.png" alt="Gift 3"></label>
                 <label><input type="radio" name="gift" value="gift4.png"><img src="gift4.png" alt="Gift 4"></label>
             </div>
 
-            <label for="nameInput"> tu nombre </label>
+            <label for="nameInput">Tu nombre </label>
             <input id="nameInput" type="text" maxlength="30" required>
-            <label for="messageInput"> tu mensaje </label>
+            <label for="messageInput">Tu mensaje </label>
             <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
 
-            <button type="submit">Cuelga un moñito en el árbol :D</button>
+            <button type="submit">Colgar el moñito :D</button>
             <button type="button" id="formCancel" class="outline">Cancelar D:</button>
             <p id="letraChica">*Cualquiera que entre a la página puede ver tus mensajes!</p>
 

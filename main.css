@@ -1,3 +1,16 @@
+:root {
+    --pino: #1d474f;
+    --cielo: cadetblue;
+    --nieve: aliceblue;
+    --rojo: #b8515c;
+    --dorado: #ffd76a;
+    --tinta: #23474b;
+}
+
+*{
+    box-sizing: border-box;
+}
+
 .berkshire-swash-regular {
   font-family: "Berkshire Swash", serif;
   font-weight: 400;
@@ -11,27 +24,69 @@
   font-style: normal;
 }
 
-*{
-    box-sizing: border-box;
+[hidden] {
+    display: none !important;
 }
+
+html {
+    min-height: 100%;
+    background: linear-gradient(var(--pino), #4d8c90 70%, #7fb4b3) fixed var(--pino);
+    overflow-x: hidden;
+}
+
 
 body{
-    background-color: cadetblue;
+    margin: 0;
+    margin-top: 5%;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
     text-align: center;
-    padding: 16px;
-    min-height: 100vh;
-    color: aliceblue;
+    color: var(--nieve);
     font-family: "Nunito", sans-serif;
+    font-weight: 500;
+    text-align: center;
+    min-height: 100vh;
+    min-height: 100svh;
+
 }
 
-h1{
-    color: aliceblue;
-    font-size: 30px;
-    font-family: "Berkshire Swash", serif;
-    letter-spacing: 0.07em;
+body::-webkit-scrollbar {
+  display: none;
 }
-h2{
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #fff 2px, transparent 3px),
+        radial-gradient(circle, #ffffffaa 1.5px, transparent 2.5px);
+    background-size: 120px 120px, 80px 80px;
+    background-position: 0 0, 40px 30px;
+    opacity: 0.8;
+    animation: nevar 12s linear infinite;
+}
+
+@keyframes nevar {
+    to { background-position: 0 120px, 60px 190px; }
+}
+
+main {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+h1, h2{
     font-family: "Berkshire Swash", serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+h1{
+    font-size: 2.5em;
+    margin: 8px 0;
+    text-shadow: 0 2px 0 var(--pino);
 }
 
 p{
@@ -44,11 +99,36 @@ button{
     font-family: "Nunito", sans-serif;;
     border-color: rgb(48, 63, 63);
 }
-.outline{
-    background: transparent;
-    color: inherit;
+button {
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    background: var(--rojo);
+    color: #fff;
+    font: 16px "Nunito", sans-serif;
+    cursor: pointer;
 }
 
+#count {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 16px;
+    border-radius: 100em;
+    background: var(--pino);
+    font-family: "Nunito", sans-serif;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
+    box-shadow: none;
+}
+
+#hint{
+    color: var(--dorado);
+}
 #tree {
     position: relative;
     width: fit-content;
@@ -57,27 +137,35 @@ button{
 
 #treeImage{
     display: block;
-    width: 300px;
-    max-width: 80vw;
+    width: auto;
     height: auto;
+    max-width: min(calc(100vw - 32px), 500px);
+    max-height: 44vh;
+    max-height: 44svh;
 }
 
+@media (min-width: 700px) {
+    #treeImage {
+        max-height: 60vh;
+        max-height: 60svh;
+    }
+}
 #tree.placing {
-    outline: 3px dashed gold;
-}
-
-#count {
-    font-family: "Nunito", sans-serif;
+    outline: 3px dashed var(--dorado);
 }
 
 .gift {
     position: absolute;
     width: 10%;
     transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: transform 0.15s;
 }
 
-.gift:hover {
-    transform: translate(-50%, -50%) scale(1.2);
+@media (hover: hover) {
+    .gift:hover {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
 }
 
 #tree.placing .gift{
@@ -88,8 +176,8 @@ button{
 }
 
 #picker {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px;
 }
 
@@ -99,12 +187,11 @@ button{
 }
 
 #picker img {
-    width: 56px;
-    height: 56px;
-    padding: 4px;
-    object-fit: contain;
+    display: block;
+    width: 90%;
+    padding: 6px;
     border: 3px solid transparent;
-    border-radius: 10%;
+    border-radius: 14px;
     cursor: pointer;
 }
 
@@ -129,4 +216,60 @@ button{
 }
 #readBox p{
     color: rgb(87, 141, 143);
+}
+
+dialog {
+    width: min(92vw, 380px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 20px;
+    border: 3px solid var(--dorado);
+    border-radius: 24px;
+    background: var(--nieve);
+    color: var(--tinta);
+}
+
+dialog::backdrop {
+    background: #0a1f23b3;
+}
+
+dialog h2 {
+    margin: 0;
+}
+
+#form #letraChica {
+    font-size: 12px;
+}
+
+#readBox {
+    text-align: center;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--cielo);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--tinta);
+    font: 16px "Nunito", sans-serif;
+}
+
+#readMessage {
+    font-size: 18px;
+}
+
+#readName {
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+}
+
+.contador h2 {
+    margin: 20px 0 2px;
 }

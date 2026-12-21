@@ -92,6 +92,7 @@ tree.addEventListener("click", function (event) {
  
     stopPlacing();
     writeBox.showModal();
+    new Audio("sound.mp3").play();
 });
  
  

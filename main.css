@@ -1,0 +1,86 @@
+.berkshire-swash-regular {
+  font-family: "Berkshire Swash", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.nunito-font1 {
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    background-color: cadetblue;
+    text-align: center;
+    padding: 16px;
+    min-height: 100vh;
+    color: aliceblue;
+    font-family: "Nunito", sans-serif;
+}
+
+h1{
+    color: aliceblue;
+    font-size: 30px;
+    font-family: "Berkshire Swash", serif;
+    letter-spacing: 0.07em;
+}
+h2{
+    font-family: "Berkshire Swash", serif;
+}
+
+p{
+    color: aliceblue;
+    font-family: "Nunito", sans-serif;
+}
+
+button{
+    border-radius: 20%
+}
+.outline{
+    background: transparent;
+    color: inherit;
+}
+
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
+
+#treeImage{
+    display: block;
+    width: 300px;
+    max-width: 80vw;
+    height: auto;
+}
+
+#tree.placing {
+    outline: 3px dashed gold;
+}
+
+#count {
+    font-family: "Nunito", sans-serif;
+}
+
+.gift {
+    position: absolute;
+    width: 10%;
+    transform: translate(-50%, -50%);
+}
+
+.gift:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+#tree.placing .gift{
+    pointer-events: none;
+}
+#letraChica{
+    font-size: 10px;
+}

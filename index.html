@@ -4,15 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arbolito de mensajes :3</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@500&display=swap" rel="stylesheet">
 </head>
 <body>
     <h1>Dejame un mensaje!</h1>
     <p id="count">0 mensajes!</p>
     <p id="hint" hidden>Toca la parte del árbol donde quisieras dejar un regalo!</p>
     <div id="tree">
-        <img src="tree.png" alt="Arbol de navidad">
+        <img src="tree.png" id="treeImage" alt="Arbol de navidad">
     </div>
     <button id="hangButton"> Dejame un mensaje!</button>
     <button id="cancelButton" class="outline" hidden>Cancelar :"v</button>
+
+    <h2 id="navidad">Navidad es en!<h2>
+    <p id="navidadTimer">4 dias supongo</p>
+    <canvas id="drawin"></canvas>
+    <dialog id="WriteBox" open="">
+        <form id="form">
+            <h2> Dejame un mensaje! </h2>
+
+            <p>Escoge un moñito</p>
+            <div id="picker">
+                <label><input type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="Gift 1"></label>
+                <label><input type="radio" name="gift" value="gift2.png"><img src="gift2.png" alt="Gift 2"></label>
+                <label><input type="radio" name="gift" value="gift3.png"><img src="gift3.png" alt="Gift 3"></label>
+                <label><input type="radio" name="gift" value="gift4.png"><img src="gift4.png" alt="Gift 4></label>
+            </div>
+
+            <label for="nameInput"> tu nombre </label>
+            <input id="nameInput" type="text" maxlength="30" required>
+            <label for="messageInput"> tu mensaje </label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+            <button type="submit">Cuelga un moñito en el árbol :D</button>
+            <button type="button" id="formCancel" class="outline">Cancelar D:</button>
+            <p id="letraChica">*Cualquiera que entre a la página puede ver tus mensajes!</p>
+
+        </form>
+    </dialog>
+    <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" class="outline">close</button>
+    </dialog>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

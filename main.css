@@ -40,7 +40,9 @@ p{
 }
 
 button{
-    border-radius: 20%
+    border-radius: 30px;
+    font-family: "Nunito", sans-serif;;
+    border-color: rgb(48, 63, 63);
 }
 .outline{
     background: transparent;
@@ -83,4 +85,48 @@ button{
 }
 #letraChica{
     font-size: 10px;
+}
+
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 10%;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: rgb(44, 131, 86);
+    background: #d3dbd5;
+}
+
+#writeBox{
+    background: cadetblue;
+    font-family: "Nunito", sans-serif;
+    color: aliceblue;
+    border-radius: 30px;
+}
+
+#readBox{
+    background-color: rgb(215, 229, 240);
+    color: rgb(87, 141, 143);
+    font-family: "Nunito", sans-serif;
+    border-radius: 30px;
+    border-color: cadetblue;
+}
+#readBox p{
+    color: rgb(87, 141, 143);
 }
